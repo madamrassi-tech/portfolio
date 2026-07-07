@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Madam Rasi — Full-Stack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy: #0B2545;
+    --ink: #071A33;
+    --slate: #3A5A80;
+    --line: rgba(142,202,230,0.35);
+    --line-strong: rgba(142,202,230,0.6);
+    --paper: #F5F7FA;
+    --cyan: #8ECAE6;
+    --amber: #FFB627;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'IBM Plex Sans', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--navy);
+    color:var(--paper);
+    font-family:var(--body);
+    line-height:1.5;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:40px 40px;
+    background-position:-1px -1px;
+  }
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px;}
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--cyan);
+    display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:'';width:18px;height:1px;background:var(--cyan);display:inline-block;}
+
+  /* NAV */
+  header{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:blur(10px);
+    background:rgba(11,37,69,0.82);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    height:72px;
+  }
+  .logo{
+    font-family:var(--mono);
+    font-size:15px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .logo .bracket{color:var(--amber);}
+  .navlinks{display:flex;gap:32px;font-size:14px;font-weight:500;}
+  .navlinks a{opacity:0.8;transition:opacity .2s;}
+  .navlinks a:hover{opacity:1;color:var(--cyan);}
+  .btn{
+    font-family:var(--mono);
+    font-size:13px;
+    padding:10px 18px;
+    border:1px solid var(--amber);
+    color:var(--amber);
+    border-radius:2px;
+    transition:all .2s;
+    white-space:nowrap;
+  }
+  .btn:hover{background:var(--amber);color:var(--ink);}
+  .btn-solid{background:var(--amber);color:var(--ink);border-color:var(--amber);}
+  .btn-solid:hover{background:transparent;color:var(--amber);}
+  .navmobile{display:none;}
+
+  /* HERO */
+  .hero{padding:96px 0 64px;}
+  .hero-grid{
+    display:grid;grid-template-columns:1.1fr 0.9fr;gap:56px;align-items:center;
+  }
+  h1{
+    font-family:var(--display);
+    font-size:clamp(34px,4.6vw,56px);
+    font-weight:700;
+    line-height:1.08;
+    letter-spacing:-0.01em;
+    margin:18px 0 20px;
+  }
+  h1 .accent{color:var(--amber);}
+  .hero p.lead{
+    font-size:17px;
+    color:rgba(245,247,250,0.78);
+    max-width:480px;
+    margin-bottom:32px;
+  }
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;}
+
+  /* Schematic pipeline */
+  .schematic{
+    border:1px solid var(--line-strong);
+    background:rgba(7,26,51,0.55);
+    border-radius:4px;
+    padding:22px 18px 26px;
+    position:relative;
+  }
+  .schematic-label{
+    font-family:var(--mono);font-size:11px;color:var(--slate);
+    display:flex;justify-content:space-between;margin-bottom:18px;
+    letter-spacing:0.06em;
+  }
+  .schematic-label span:last-child{color:var(--cyan);}
+  .pipeline{
+    position:relative;
+    display:flex;justify-content:space-between;
+    padding:0 6px;
+  }
+  .pipeline-track{
+    position:absolute;top:9px;left:6px;right:6px;height:1px;background:var(--line-strong);
+  }
+  .pulse{
+    position:absolute;top:5px;left:6px;width:9px;height:9px;border-radius:50%;
+    background:var(--amber);box-shadow:0 0 10px 2px rgba(255,182,39,0.7);
+    animation:travel 6s linear infinite;
+  }
+  @keyframes travel{
+    0%{left:6px;}
+    100%{left:calc(100% - 15px);}
+  }
+  .node{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:10px;width:64px;}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--navy);border:1px solid var(--cyan);}
+  .node span{font-family:var(--mono);font-size:10.5px;color:rgba(245,247,250,0.75);text-align:center;}
+  .schematic-foot{
+    margin-top:20px;padding-top:16px;border-top:1px dashed var(--line);
+    font-family:var(--mono);font-size:11px;color:var(--slate);
+    display:flex;justify-content:space-between;
+  }
+  @media (prefers-reduced-motion: reduce){ .pulse{animation:none;left:6px;} }
+
+  /* SECTION heading pattern */
+  section{padding:88px 0;border-top:1px solid var(--line);}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:44px;gap:20px;flex-wrap:wrap;}
+  .sec-head h2{font-family:var(--display);font-size:clamp(26px,3vw,34px);font-weight:600;margin-top:10px;}
+  .sec-head p{color:rgba(245,247,250,0.6);font-size:14px;max-width:360px;}
+
+  /* WORK */
+  .work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .card{
+    border:1px solid var(--line-strong);
+    border-radius:4px;
+    padding:24px 22px;
+    background:rgba(7,26,51,0.4);
+    position:relative;
+    transition:transform .25s, border-color .25s, background .25s;
+    overflow:hidden;
+  }
+  .card:hover{transform:translateY(-4px);border-color:var(--amber);background:rgba(7,26,51,0.7);}
+  .mockup{
+    border:1px solid var(--line-strong);border-radius:3px;
+    background:var(--ink);margin-bottom:16px;overflow:hidden;
+  }
+  .mockup-bar{
+    display:flex;gap:5px;align-items:center;
+    padding:7px 9px;border-bottom:1px solid var(--line);
+  }
+  .mockup-bar span{width:6px;height:6px;border-radius:50%;background:var(--slate);}
+  .mockup svg{display:block;width:100%;height:auto;}
+  .card .drw{font-family:var(--mono);font-size:11px;color:var(--slate);letter-spacing:0.08em;}
+  .card h3{font-family:var(--display);font-size:19px;margin:12px 0 8px;font-weight:600;}
+  .card .result{
+    font-family:var(--mono);font-size:12.5px;color:var(--amber);margin-bottom:14px;
+  }
+  .card .desc{font-size:13.5px;color:rgba(245,247,250,0.68);margin-bottom:16px;}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;}
+  .tag{
+    font-family:var(--mono);font-size:10.5px;border:1px solid var(--line-strong);
+    color:var(--cyan);padding:3px 8px;border-radius:20px;
+  }
+  .card .dim{
+    position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--line);
+    transform:scaleX(0);transform-origin:left;transition:transform .3s;
+  }
+  .card:hover .dim{transform:scaleX(1);background:var(--amber);}
+
+  /* STACK */
+  .panel{
+    border:1px solid var(--line-strong);border-radius:4px;
+    background:rgba(7,26,51,0.4);padding:30px 26px;
+  }
+  .stack-groups{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+  .stack-groups h4{
+    font-family:var(--mono);font-size:12px;color:var(--slate);letter-spacing:0.08em;
+    text-transform:uppercase;margin-bottom:14px;
+    border-bottom:1px dashed var(--line);padding-bottom:10px;
+  }
+  .switch-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;font-size:13.5px;}
+  .switch{width:30px;height:16px;border:1px solid var(--cyan);border-radius:20px;position:relative;flex-shrink:0;}
+  .switch::after{content:'';position:absolute;top:2px;left:16px;width:10px;height:10px;border-radius:50%;background:var(--amber);}
+
+  /* PROCESS */
+  .timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative;}
+  .timeline::before{content:'';position:absolute;top:15px;left:0;right:0;height:1px;background:var(--line-strong);}
+  .tl-step{position:relative;padding-top:36px;padding-right:14px;}
+  .tl-step .dot{position:absolute;top:10px;left:0;width:11px;height:11px;border-radius:50%;background:var(--amber);}
+  .tl-step .num{font-family:var(--mono);font-size:11px;color:var(--slate);}
+  .tl-step h4{font-family:var(--display);font-size:16px;margin:8px 0 6px;}
+  .tl-step p{font-size:12.5px;color:rgba(245,247,250,0.65);}
+
+  /* CONTACT */
+  .contact-panel{
+    border:1px solid var(--line-strong);border-radius:6px;
+    padding:52px 44px;text-align:center;
+    background:radial-gradient(ellipse at center, rgba(142,202,230,0.08), transparent 70%);
+  }
+  .contact-panel h2{font-family:var(--display);font-size:clamp(26px,3.6vw,38px);margin:14px 0 12px;}
+  .contact-panel p{color:rgba(245,247,250,0.7);max-width:480px;margin:0 auto 30px;}
+  .contact-ctas{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+  .socials{margin-top:34px;display:flex;gap:22px;justify-content:center;font-family:var(--mono);font-size:12.5px;}
+  .socials a{color:var(--cyan);opacity:0.8;}
+  .socials a:hover{opacity:1;text-decoration:underline;}
+
+  footer{padding:28px 0;border-top:1px solid var(--line);}
+  footer .wrap{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11.5px;color:var(--slate);flex-wrap:wrap;gap:8px;}
+
+  a:focus-visible, button:focus-visible{outline:2px solid var(--amber);outline-offset:2px;}
+
+  @media (max-width:860px){
+    .navlinks{display:none;}
+    .hero-grid{grid-template-columns:1fr;}
+    .work-grid{grid-template-columns:1fr;}
+    .stack-groups{grid-template-columns:1fr;gap:20px;}
+    .timeline{grid-template-columns:1fr;}
+    .timeline::before{display:none;}
+    .tl-step{padding-left:24px;padding-top:0;}
+    .tl-step .dot{top:5px;}
+    .sec-head{flex-direction:column;align-items:flex-start;}
+    .contact-panel{padding:38px 22px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="logo"><span class="bracket">&lt;</span>Madam Rasi<span class="bracket">/&gt;</span></div>
+    <div class="navlinks">
+      <a href="#work">Work</a>
+      <a href="#stack">Stack</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#contact" class="btn btn-solid">Start a project</a>
+  </nav>
+</header>
+
+<section class="hero" style="border-top:none;padding-top:64px;">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Full-Stack Developer · Indonesia</div>
+      <h1>I turn product briefs<br>into software that <span class="accent">ships</span>, not promises.</h1>
+      <p class="lead">Building web apps and backend systems from scratch for startups and businesses that need something that actually works — not just a mockup.</p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn btn-solid">Discuss a project</a>
+        <a href="#work" class="btn">View my work</a>
+      </div>
+    </div>
+    <div class="schematic">
+      <div class="schematic-label"><span>FLOW-01 // DELIVERY PIPELINE</span><span>LIVE</span></div>
+      <div class="pipeline">
+        <div class="pipeline-track"></div>
+        <div class="pulse"></div>
+        <div class="node"><div class="dot"></div><span>BRIEF</span></div>
+        <div class="node"><div class="dot"></div><span>BUILD</span></div>
+        <div class="node"><div class="dot"></div><span>TEST</span></div>
+        <div class="node"><div class="dot"></div><span>DEPLOY</span></div>
+        <div class="node"><div class="dot"></div><span>LIVE</span></div>
+      </div>
+      <div class="schematic-foot"><span>Average turnaround: 3–6 weeks</span><span>Weekly updates</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Selected Work</div>
+        <h2>Three projects, three real problems.</h2>
+      </div>
+      <p>Each project built end-to-end: from architecture and backend through to production deploy.</p>
+    </div>
+    <div class="work-grid">
+      <div class="card">
+        <div class="mockup">
+          <div class="mockup-bar"><span></span><span></span><span></span></div>
+          <svg viewBox="0 0 280 130" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="280" height="130" fill="var(--ink)"/>
+            <rect x="14" y="14" width="60" height="46" rx="2" style="fill:none;stroke:var(--line-strong)"/>
+            <rect x="82" y="14" width="60" height="46" rx="2" style="fill:none;stroke:var(--line-strong)"/>
+            <rect x="150" y="14" width="60" height="46" rx="2" style="fill:none;stroke:var(--line-strong)"/>
+            <line x1="14" y1="30" x2="60" y2="30" style="stroke:var(--cyan);opacity:0.5"/>
+            <line x1="82" y1="30" x2="128" y2="30" style="stroke:var(--cyan);opacity:0.5"/>
+            <line x1="150" y1="30" x2="196" y2="30" style="stroke:var(--cyan);opacity:0.5"/>
+            <rect x="218" y="14" width="48" height="98" rx="2" style="fill:none;stroke:var(--cyan)"/>
+            <line x1="226" y1="28" x2="258" y2="28" style="stroke:var(--line-strong)"/>
+            <line x1="226" y1="40" x2="250" y2="40" style="stroke:var(--line-strong)"/>
+            <line x1="226" y1="52" x2="254" y2="52" style="stroke:var(--line-strong)"/>
+            <rect x="226" y="88" width="32" height="14" rx="2" style="fill:var(--amber)"/>
+            <line x1="14" y1="76" x2="210" y2="76" style="stroke:var(--line)"/>
+            <line x1="14" y1="90" x2="180" y2="90" style="stroke:var(--line)"/>
+            <line x1="14" y1="104" x2="150" y2="104" style="stroke:var(--line)"/>
+          </svg>
+        </div>
+        <div class="drw">DRW-01 / E-COMMERCE</div>
+        <h3>Toko Rasa ordering system</h3>
+        <div class="result">↑ 40% checkout conversion</div>
+        <p class="desc">Rebuilt a slow checkout flow into a single-page flow with real-time validation and local payment integration.</p>
+        <div class="tags"><span class="tag">Next.js</span><span class="tag">PostgreSQL</span><span class="tag">Midtrans</span></div>
+        <div class="dim"></div>
+      </div>
+      <div class="card">
+        <div class="mockup">
+          <div class="mockup-bar"><span></span><span></span><span></span></div>
+          <svg viewBox="0 0 280 130" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="280" height="130" fill="var(--ink)"/>
+            <rect x="14" y="14" width="52" height="102" rx="2" style="fill:none;stroke:var(--line-strong)"/>
+            <line x1="22" y1="28" x2="58" y2="28" style="stroke:var(--cyan);opacity:0.6"/>
+            <line x1="22" y1="42" x2="50" y2="42" style="stroke:var(--line)"/>
+            <line x1="22" y1="56" x2="54" y2="56" style="stroke:var(--line)"/>
+            <line x1="22" y1="70" x2="46" y2="70" style="stroke:var(--line)"/>
+            <rect x="78" y="14" width="188" height="46" rx="2" style="fill:none;stroke:var(--line-strong)"/>
+            <rect x="90" y="42" width="14" height="14" style="fill:var(--cyan);opacity:0.7"/>
+            <rect x="112" y="34" width="14" height="22" style="fill:var(--cyan);opacity:0.5"/>
+            <rect x="134" y="26" width="14" height="30" style="fill:var(--amber)"/>
+            <rect x="156" y="38" width="14" height="18" style="fill:var(--cyan);opacity:0.5"/>
+            <rect x="178" y="30" width="14" height="26" style="fill:var(--cyan);opacity:0.7"/>
+            <rect x="200" y="44" width="14" height="12" style="fill:var(--cyan);opacity:0.4"/>
+            <rect x="78" y="68" width="90" height="48" rx="2" style="fill:none;stroke:var(--line-strong)"/>
+            <rect x="176" y="68" width="90" height="48" rx="2" style="fill:none;stroke:var(--line-strong)"/>
+            <circle cx="123" cy="92" r="16" style="fill:none;stroke:var(--cyan)"/>
+            <circle cx="221" cy="92" r="16" style="fill:none;stroke:var(--amber)"/>
+          </svg>
+        </div>
+        <div class="drw">DRW-02 / SAAS DASHBOARD</div>
+        <h3>KlinikKu analytics dashboard</h3>
+        <div class="result">15 clinics onboarded in month one</div>
+        <p class="desc">Multi-tenant dashboard for scheduling, lightweight medical records, and automated reporting for small-to-mid clinics.</p>
+        <div class="tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Redis</span></div>
+        <div class="dim"></div>
+      </div>
+      <div class="card">
+        <div class="mockup">
+          <div class="mockup-bar"><span></span><span></span><span></span></div>
+          <svg viewBox="0 0 280 130" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="280" height="130" fill="var(--ink)"/>
+            <rect x="118" y="50" width="44" height="30" rx="3" style="fill:none;stroke:var(--amber)"/>
+            <line x1="118" y1="65" x2="162" y2="65" style="stroke:var(--amber);opacity:0.4"/>
+            <circle cx="30" cy="24" r="9" style="fill:none;stroke:var(--cyan)"/>
+            <circle cx="30" cy="65" r="9" style="fill:none;stroke:var(--cyan)"/>
+            <circle cx="30" cy="106" r="9" style="fill:none;stroke:var(--cyan)"/>
+            <circle cx="250" cy="24" r="9" style="fill:none;stroke:var(--line-strong)"/>
+            <circle cx="250" cy="65" r="9" style="fill:none;stroke:var(--line-strong)"/>
+            <circle cx="250" cy="106" r="9" style="fill:none;stroke:var(--line-strong)"/>
+            <line x1="39" y1="24" x2="118" y2="58" style="stroke:var(--line-strong)"/>
+            <line x1="39" y1="65" x2="118" y2="65" style="stroke:var(--line-strong)"/>
+            <line x1="39" y1="106" x2="118" y2="72" style="stroke:var(--line-strong)"/>
+            <line x1="162" y1="60" x2="241" y2="24" style="stroke:var(--line-strong)"/>
+            <line x1="162" y1="65" x2="241" y2="65" style="stroke:var(--line-strong)"/>
+            <line x1="162" y1="70" x2="241" y2="106" style="stroke:var(--line-strong)"/>
+          </svg>
+        </div>
+        <div class="drw">DRW-03 / API PLATFORM</div>
+        <h3>Logistika integration gateway</h3>
+        <div class="result">99.95% uptime, 12M requests/mo</div>
+        <p class="desc">API gateway unifying 4 shipping partners into one endpoint with retry logic and rate limiting.</p>
+        <div class="tags"><span class="tag">Go</span><span class="tag">Docker</span><span class="tag">AWS</span></div>
+        <div class="dim"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Instrument Panel</div>
+        <h2>Tools used every day.</h2>
+      </div>
+      <p>Chosen for stability and easy handoff to other teams after launch — not just what's trending.</p>
+    </div>
+    <div class="panel">
+      <div class="stack-groups">
+        <div>
+          <h4>Frontend</h4>
+          <div class="switch-row"><span>React / Next.js</span><div class="switch"></div></div>
+          <div class="switch-row"><span>TypeScript</span><div class="switch"></div></div>
+          <div class="switch-row"><span>Tailwind CSS</span><div class="switch"></div></div>
+        </div>
+        <div>
+          <h4>Backend</h4>
+          <div class="switch-row"><span>Node.js / Go</span><div class="switch"></div></div>
+          <div class="switch-row"><span>PostgreSQL</span><div class="switch"></div></div>
+          <div class="switch-row"><span>REST / GraphQL</span><div class="switch"></div></div>
+        </div>
+        <div>
+          <h4>Infra</h4>
+          <div class="switch-row"><span>Docker</span><div class="switch"></div></div>
+          <div class="switch-row"><span>AWS / GCP</span><div class="switch"></div></div>
+          <div class="switch-row"><span>CI/CD</span><div class="switch"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">How I Work</div>
+        <h2>Five stages, no surprises.</h2>
+      </div>
+      <p>You'll know exactly where the project stands, every week.</p>
+    </div>
+    <div class="timeline">
+      <div class="tl-step"><div class="dot"></div><div class="num">01</div><h4>Discover</h4><p>Uncover requirements, constraints, and the definition of done.</p></div>
+      <div class="tl-step"><div class="dot"></div><div class="num">02</div><h4>Design</h4><p>System architecture and data flow agreed upfront.</p></div>
+      <div class="tl-step"><div class="dot"></div><div class="num">03</div><h4>Build</h4><p>Weekly sprints with a demo at the end of each one.</p></div>
+      <div class="tl-step"><div class="dot"></div><div class="num">04</div><h4>Test</h4><p>Testing, bug fixes, and hardening before release.</p></div>
+      <div class="tl-step"><div class="dot"></div><div class="num">05</div><h4>Support</h4><p>Post-launch support and documentation handover.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-panel">
+      <div class="eyebrow" style="justify-content:center;">Let's Start Something</div>
+      <h2>Got a brief that needs executing?</h2>
+      <p>Tell me the problem — I'll reply within 24 hours with initial feedback and an estimate.</p>
+      <div class="contact-ctas">
+        <a href="mailto:hello@madamrasi.dev" class="btn btn-solid">hello@madamrasi.dev</a>
+        <a href="#" class="btn">Schedule a call</a>
+      </div>
+      <div class="socials">
+        <a href="#">GitHub</a>
+        <a href="#">LinkedIn</a>
+        <a href="#">X / Twitter</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Madam Rasi</span>
+    <span>Built with HTML, CSS &amp; a bit of coffee</span>
+  </div>
+</footer>
+
+</body>
+</html>
